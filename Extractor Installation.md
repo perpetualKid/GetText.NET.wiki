@@ -1,7 +1,6 @@
-Installation and Usage
+# Installation
 
 ## Installation
-
 GetText.NET.Extractor can be installed as [global .NET Core tool](https://docs.microsoft.com/en-us/dotnet/core/tools/global-tools)
 
 ```

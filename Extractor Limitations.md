@@ -1,0 +1,3 @@
+- no expressions as arguments (except for conditional)
+    -- simple string concatenation (+) is supported
+- direct assignment/call only
