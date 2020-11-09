@@ -8,10 +8,8 @@ target PO template file name (*.pot)
 
 ## --version
 ```
-    gettext.extractor --help
+    gettext.extractor --version
 ```
-"PS C:\> gettext.extractor --version
-
     0.9.6+180209612172ee93924a11d365d093e709300831
 
 
