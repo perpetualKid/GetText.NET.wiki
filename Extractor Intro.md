@@ -1,6 +1,6 @@
 # GetText.NET.Extractor
 
-GetText.NET.Extractor helps to extracts literal string values from C# source code, similar and mostly compatible with [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/).
+GetText.NET.Extractor helps to extract literal string values from C# source code, similar and mostly compatible with [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/).
 
 There are a number of improvement and simplifications in GetText.NET.Extractor to streamline and align the usage in typical .NET environments. 
 
@@ -9,14 +9,14 @@ Translators would use tools like [PoEdit](https://poedit.net/) and use the expor
 
 While parsing C# source code, the extractor is looking for instances of [ICatalog](https://github.com/perpetualKid/GetText.NET/blob/master/src/GetText/ICatalog.cs) API calls to GetString, GetParticularString, GetPluralString and GetParticularPluralString to extract literal strings
 
-```
+```csharp
     Console.WriteLine(catalog.GetString("Hello, World!")); //will translate "Hello, World!" using loaded translations
 ```
 
-In combination with GetText.Net.WindowsForms, also WinForms Controls Text-properties such as Button.Text or Control.HeaderText can be translated. The Extractor will automatically export all literal string assignments to .Text properties, which are typically saved in the (Form1).Designer.cs files.
+In combination with [GetText.Net.WindowsForms](WindowsForms%20Intro.md), also WinForms Controls Text-properties such as Button.Text or Control.HeaderText can be translated. The Extractor will automatically export all literal string assignments from .Text/HeaderText/ToolTipText properties, which are typically saved in the (Form1).Designer.cs files.
 
 Form1.Designer.cs
-```
+```csharp
     #region Windows Form Designer generated code
 
     /// <summary>
@@ -29,6 +29,3 @@ Form1.Designer.cs
         ...
     }
 ```
-
-which in turn can be used by translators to provide translations
-in GetText.ICatalog method calls to Get*String(), and also Windows.Forms.Control properties showing text, such as .Text, .HeaderText or .ToopTipText.
