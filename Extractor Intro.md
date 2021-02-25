@@ -13,7 +13,7 @@ While parsing C# source code, the extractor is looking for instances of [ICatalo
     Console.WriteLine(catalog.GetString("Hello, World!")); //will translate "Hello, World!" using loaded translations
 ```
 
-In combination with [GetText.Net.WindowsForms](WindowsForms%20Intro.md), also WinForms Controls Text-properties such as Button.Text or Control.HeaderText can be translated. The Extractor will automatically export all literal string assignments from .Text/HeaderText/ToolTipText properties, which are typically saved in the (Form1).Designer.cs files.
+In combination with [GetText.Net.WindowsForms](WindowsForms%20Intro), also WinForms Controls Text-properties such as Button.Text or Control.HeaderText can be translated. The Extractor will automatically export all literal string assignments from .Text/HeaderText/ToolTipText properties, which are typically saved in the (Form1).Designer.cs files.
 
 Form1.Designer.cs
 ```csharp

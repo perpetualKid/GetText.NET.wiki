@@ -5,6 +5,24 @@ solution-file or project-file or directory
 ## --target
  
 target PO template file name (*.pot)
+## - unixstyle
+
+producing unix-style (forward slash '/') path separators in output .pot files even on Windows systems.
+
+```
+#: ..\Gettext\examples\Examples.HelloForms\Form1.cs:38
+msgid "Text encoding"
+msgstr ""
+```
+vs
+
+```
+#: ../Gettext/examples/Examples.HelloForms/Form1.cs:38
+msgid "Text encoding"
+msgstr ""
+```
+While tools like GetText.Net or PoEdit will work with both path separator styles, i.e. the GNU commandline tools (xgettext and thelike) will always expect unix-style path separators.<br> 
+If such tools are used in the process, specify the -u option to enforce forward-slash path separatorws also when running on Windows systems, otherwise you can omit.
 
 ## --version
 ```
@@ -27,6 +45,7 @@ target PO template file name (*.pot)
 >       Options:
 >       -s, --source <solution-file or project-file or directory>
 >       -t, --target <target PO template file name (*.pot)>
+>       -u, --unixstyle
 >       -v, --verbose
 >      --version
 >       -?, -h, --help

@@ -174,32 +174,5 @@ And a keywords list:
 	"X-Poedit-KeywordsList: GetString;GetPluralString:1,2;GetParticularString:1c,2;GetParticularPluralString:1c,2,3;_;_n:1,2;_p:1c,2;_pn:1c,2,3\n"
 ```
 
-GetText.NET Extractor
----------------------
-
-GetText.NET.Extractor can be installed as [global .NET Core tool](https://docs.microsoft.com/en-us/dotnet/core/tools/global-tools)
-
-```
-	dotnet tool install -g GetText.NET.Extractor
-```
-
-NB: To enable installation of preview/pre-release versions, the exact version needs to be specified using the --version option. 
-
-```
-	dotnet tool install -g GetText.NET.Extractor --version 0.9.2-beta.1
-```
-
-Using "dotnet tool list -g" to check installed tools and version
-
-|Package Id|Version|Commands|
-|----------|-------|--------|
-|gettext.net.extractor|0.9.2-beta.1|GetText.Extractor|
-
-Once installed, the tool can be used by simply calling "GetText.Extractor" on the [CLI](https://docs.microsoft.com/en-us/dotnet/core/tools/global-tools#use-a-tool).
-
-```
-	GetText.Extractor -s <Source Folder or Solution/Project File> -t <Target Folder or .pot Template file>
-```
-If source is given as project or solution file, the extractor will use the containing folder as root to look for C# source files. Extractor will search for *.cs source files in all subfolders (excluding obj, bin, .vs, .git and .packages subfolder), and extract string arguments for calls to ICatalog.Get\*String(). Also string value assignment to Windows.Forms.Controls.\* Text properties will be extracted, such as label1.Text = "string value".
-
-For further details on each product, also check the [Wiki](https://github.com/perpetualKid/GetText.NET/wiki) pages.
+[GetText.NET Extractor](Extractor%20Intro)
+-----------------------
