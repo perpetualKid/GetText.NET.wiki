@@ -1,11 +1,12 @@
-## --source
+## --source, -s
 
 solution-file or project-file or directory
 
-## --target
+## --target, -t
  
 target PO template file name (*.pot)
-## - unixstyle
+
+## --unixstyle, -u
 
 producing unix-style (forward slash '/') path separators in output .pot files even on Windows systems.
 
@@ -31,7 +32,7 @@ If such tools are used in the process, specify the -u option to enforce forward-
     0.9.6+180209612172ee93924a11d365d093e709300831
 
 
-## --help
+## --help, -h
 ```
         gettext.extractor --help
 ```
