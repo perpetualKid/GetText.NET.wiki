@@ -174,5 +174,9 @@ And a keywords list:
 	"X-Poedit-KeywordsList: GetString;GetPluralString:1,2;GetParticularString:1c,2;GetParticularPluralString:1c,2,3;_;_n:1,2;_p:1c,2;_pn:1c,2,3\n"
 ```
 
+[GetText.NET WindowsForms](WindowsForms%20Intro)
+-----------------------
+
 [GetText.NET Extractor](Extractor%20Intro)
 -----------------------
+GetText.NET.Extractor helps to extract literal string values from C# source code, similar and mostly compatible with [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/).
