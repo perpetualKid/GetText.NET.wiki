@@ -1,6 +1,18 @@
 # Using GetText.NET
 
-## Getting Started
+## Installation
+
+Install as [NuGet package](https://www.nuget.org/packages/GetText.NET/)
+from the package manager console:
+```
+PM> Install-Package GetText.NET
+```
+or through .NET CLI utility:
+```
+$ dotnet add package GetText.NET
+```
+
+## Using GetText.NET:
 
 ```csharp
 	using GetText;
