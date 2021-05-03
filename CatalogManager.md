@@ -6,6 +6,7 @@ Imagine a scenario with large C# solution, including (shared) libraries and mult
 
 A challenge though in such scenario is to load and refer to the correct catalog at runtime where you call from an executable to a method on shared library 
 
+## Before CatalogManager
 common shared library project:
 ```csharp
 public class SharedLibraryClass
@@ -53,6 +54,8 @@ You will need to keep track for all differnt catalog domains to be loaded, passe
 
 Thats where CatalogManager comes to the rescue. CatalogManager is a static helper which would track and resolve multiple catalogs. It's using call site resolving to find the correct catalog.    
 Above scenario would be simplified like this:
+
+## Using CatalogManager
 
 common shared library project:
 ```csharp
