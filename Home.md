@@ -5,7 +5,7 @@ GetText.NET supports [**string interpolation**](https://docs.microsoft.com/en-us
 GetText.NET.Extractor extracts string values from C# source code in  GetText.ICatalog method calls to Get\*String(), and also Windows.Forms.Control properties showing text, such as .Text, .HeaderText or .ToopTipText.
 Translations are loaded directly from gettext *.mo files. Multiple translation domains and multiple locales can be loaded in one application instance. There is no need to compile satellite assemblies. GetText.NET supports both little-endian and big-endian MO files, automatic (header-based) encoding detection and (optional) plural form rules parsing.
 
-[Using GetText](Using520GetText)
+[Using GetText](Using%20GetText)
 --------------
 Getting started with standard scenarions for GetText localization
 
@@ -19,6 +19,6 @@ Provides localization support for text properties of Windows Forms controls
 
 [GetText.NET Extractor](Extractor%20Intro)
 -----------------------
-GetText.NET.Extractor helps to extract literal string values from C# source code, similar and mostly compatible with [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/).
+GetText.NET.Extractor helps to extract literal string values from C# source code, similar to [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/).
 
 
