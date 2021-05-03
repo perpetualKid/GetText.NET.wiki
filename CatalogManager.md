@@ -63,6 +63,9 @@ public class SharedLibraryClass
 {
     public string GetSomeTranslatedString()
     {
+        // CatalogManager will resolve and return the correct catalog out of the current assembly call site. 
+        // To avoid performance penalty when repeatedly calling into CatalogManager.Catalog, it is recommended though 
+        // to cache a reference to ICatalog catalog = CatalogManager.Catalog if possible
         return CatalogManager.Catalog.GetString("some string to translate");
     }    
 }
