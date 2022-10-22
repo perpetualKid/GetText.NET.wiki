@@ -27,7 +27,7 @@ If such tools are used in the process, specify the -u option to enforce forward-
 
 ## --order, -o
 
-Sorts catalogue entries alphabetically by message id before export. This helps to have a stable order of entries in the catalogue template, which is important when comparing/editing templates such as in diff/merge scenarios. 
+Sorts catalogue entries alphabetically by message id before export. This enables a stable order of entries in the catalogue template, which is important when comparing/editing templates such as in diff/merge scenarios. 
 If not explicitly sorted, catalogue entries may have an arbitrary order on each export, caused by parallelization of the extractor. 
 
 
