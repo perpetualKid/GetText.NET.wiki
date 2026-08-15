@@ -29,3 +29,12 @@ private void InitializeComponent()
     ...
 }
 ```
+
+In combination with [GetText.NET.Wpf](Wpf%20Intro), the Extractor also parses `.xaml` files. It exports literal values from common WPF text properties such as `Content`, `Header`, `Label`, `Text`, `Title` and `ToolTip`, along with direct text from `TextBlock`, `Run` and `AccessText` elements.
+
+```xml
+<StackPanel>
+    <TextBlock Text="Hello World" />
+    <Button Content="Continue" ToolTip="Continue to the next step" />
+</StackPanel>
+```
