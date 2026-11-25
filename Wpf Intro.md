@@ -62,6 +62,16 @@ Use `ObjectPropertiesStore` when the UI needs to switch languages repeatedly: ca
 
 Keep accelerator markers in menu source strings and translations (for example, `_File`). WPF's `AccessText` then manages access-key registration and inline rendering. Do not independently translate its generated Runs.
 
+## ComboBox selection and editable input
+
+`ComboBox.Text` is selection/input state, not a static display label. Setting it can select a different item even when `IsEditable` is false and `SelectedItem` or `SelectedValue` is bound. The localizer therefore neither translates nor restores `ComboBox.Text`, and it ignores any original-text entry captured for that property by an older version.
+
+For editable ComboBoxes, the same rule applies to the template's `PART_EditableTextBox`: WPF synchronizes that editor through callbacks even when its `Text` has no explicit binding. Free-form user input and the current selection are left intact. This rule is specific to ComboBoxes and their editor parts; it does not exclude ordinary authored TextBoxes from existing text localization.
+
+Surrounding labels and tooltips still localize normally. For item display names, use application-localized item properties, a localized binding or an item template rather than translating the selector's `Text`. Refresh the authoritative display source when the language changes; tree localization does not translate strings supplied by `ItemsSource` or infer their message IDs.
+
+`SelectionChanged` can still occur for other programmatic changes. Applications should distinguish user intent from their own selection updates when forwarding preferences, rather than assuming every added item represents a user action. The localizer does not suppress events or temporarily change selection to restore it afterward.
+
 ## Gettext markup extension
 
 The WPF package also provides the `Gettext` markup extension for values that should be resolved directly by XAML:
