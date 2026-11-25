@@ -2,6 +2,8 @@
 
 The `GetText.NET.Wpf` package provides localization support for WPF elements. It can translate text properties in a window or another WPF element tree using the same `ICatalog` and gettext catalogs as the rest of GetText.NET.
 
+Introduced in the 11.x line, this package targets .NET Framework 4.6.1 and .NET 10 for Windows. The WPF sample is in `samples\Wpf\Samples.Hello.Wpf`, with shared translation catalogs in `samples\Shared\Locales`.
+
 Install the package with:
 
 ```text
@@ -25,7 +27,7 @@ For example:
 </Window>
 ```
 
-The extractor includes these literal values in the generated PO template. Markup extensions and data-bound properties are left for the application to resolve.
+The extractor includes these literal values in the generated PO template. It also recognizes `Gettext` markup extensions and extracts their literal text, context and plural text. Other markup extensions and data-bound properties are left for the application to resolve; runtime binding values are not extracted.
 
 ## Runtime localization
 
@@ -52,7 +54,13 @@ public partial class MainWindow : Window
 }
 ```
 
-The localizer skips properties that are data-bound. Use `ObjectPropertiesStore` when the UI needs to switch languages repeatedly: call `Localizer.Revert` before loading the new catalog and calling `Localizer.Localize` again.
+The localizer snapshots logical and visual children before changing text, so localization and reversion can safely update realized WPF text documents. `AccessText` manages its own accelerator inlines; the localizer translates its `Text` rather than the generated Runs. Authored `TextBlock` inlines are translated individually without replacing their formatting or bindings with aggregate text.
+
+Properties supplied by bindings, expressions or templates (including `TemplateBinding` and template triggers) are left under WPF's control. A menu's `Header` or a button's `Content` is translated at the owning control, and its template-generated text follows that value. Literal text declared inside a template is also left template-managed; use the `Gettext` markup extension or a localized binding for those values rather than relying on the tree localizer to overwrite the template.
+
+Use `ObjectPropertiesStore` when the UI needs to switch languages repeatedly: call `Localizer.Revert` before loading the new catalog and calling `Localizer.Localize` again. Call both methods on the element's WPF dispatcher thread.
+
+Keep accelerator markers in menu source strings and translations (for example, `_File`). WPF's `AccessText` then manages access-key registration and inline rendering. Do not independently translate its generated Runs.
 
 ## Gettext markup extension
 
@@ -65,3 +73,13 @@ The WPF package also provides the `Gettext` markup extension for values that sho
 ```
 
 Set `GettextExtension.DefaultCatalog` before the XAML value is evaluated, or use the extension with the catalog initialization pattern used by the application.
+
+The extension supports `Context`, `PluralText` and `Count`, with an optional per-instance `Catalog`. A `Context` can also be encoded as `context|text` in the source text when no explicit context is supplied.
+
+`ProvideValue` resolves a string when XAML evaluates the extension. Changing `DefaultCatalog` does not automatically refresh existing values. For live language switching, use a binding whose source is refreshed by the application, or recreate/re-evaluate the relevant XAML content. Do not rely on tree localization to recover the original message ID from an already translated markup-extension value.
+
+## Bound strings
+
+`CatalogConverter` implements `IValueConverter` for string bindings, using its `Catalog` property or `GettextExtension.DefaultCatalog`. Non-string and empty values pass through unchanged. Use it with one-way bindings: conversion back does not reverse a translation.
+
+After changing the catalog, notify the bound source property or explicitly refresh the binding target so the converter runs again. The tree localizer deliberately leaves these bound properties alone.

@@ -1,6 +1,6 @@
 # GetText.NET.Extractor
 
-GetText.NET.Extractor helps to extract literal string values from C# source code, similar and mostly compatible with [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/).
+GetText.NET.Extractor helps to extract literal string values from C# and XAML, similar and mostly compatible with [xgettext from GNU gettext tools](https://www.gnu.org/software/gettext/). The 11.x tool requires .NET 10; see [installation](Extractor-Installation) and [command-line options](Extractor-Command-Line).
 
 There are a number of improvement and simplifications in GetText.NET.Extractor to streamline and align the usage in typical .NET environments. 
 
@@ -38,3 +38,9 @@ In combination with [GetText.NET.Wpf](Wpf%20Intro), the Extractor also parses `.
     <Button Content="Continue" ToolTip="Continue to the next step" />
 </StackPanel>
 ```
+
+`Gettext` markup extensions are also recognized: their literal `Text`, optional `Context` and `PluralText` values become catalog entries. Other markup extensions, including bindings, are not evaluated to discover runtime text. Keep source strings literal and follow the [extraction limitations](Extractor%20Limitations).
+
+Extraction does not guarantee that tree localization will overwrite the corresponding runtime property. WPF bindings and template-owned values remain under WPF's control; use the markup extension or a localized binding for template text.
+
+In 11.x, concurrent updates to catalog entries preserve their source references without duplicates. The same message can still have multiple references when it appears at different source locations. Use `--order` to sort message entries for easier diffs; it does not promise a stable order for references within an entry.

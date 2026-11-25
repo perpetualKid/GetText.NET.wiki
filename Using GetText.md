@@ -55,6 +55,10 @@ To use this library under CoreCLR for encodings different from UTF-8 in *.mo fil
 
 ## Plural forms
 
+By default, the catalog uses built-in culture-specific plural rules. The 11.x line corrects Arabic (`ar`) to use modulo-100 ranges for its few/many forms, Icelandic (`is`) to select the first form for numbers ending in 1 except those ending in 11, and Tachelhit (`shi`) to use the first form for both 0 and 1. Applications relying on the previous incorrect selection may see different translations for those counts after upgrading.
+
+These corrections apply to the default rules, not to a custom `PluralRule` or formulas loaded from an MO header using the loaders described below.
+
 ```csharp
 	catalog.GetPluralString("You have {0} apple.", "You have {0} apples.", count);
 	// Returns (for en_US locale):

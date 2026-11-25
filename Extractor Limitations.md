@@ -32,6 +32,12 @@
     //Supported
     string Supported = boolValue ? catalog.GetString("stringA") : catalog.GetString("stringB");
 ```
+## WPF and XAML
+
+The 11.x extractor reads literal text attributes and direct text in `TextBlock`, `Run` and `AccessText` elements, plus literal text/context/plural arguments in `Gettext` markup extensions. It does not evaluate bindings, resources or arbitrary markup extensions to discover runtime strings.
+
+Extraction and runtime localization are separate operations. The WPF tree localizer skips bindings, expression-backed values and template-owned values, even when their literal source text was extracted. Use a `Gettext` markup extension or a localized binding for template text, and refresh bindings explicitly when switching languages. See [WPF localization](Wpf%20Intro).
+
 ## Windows Forms Control Properties
 ### Conditional Expressions
 Conditional Expressions (C# ?:) are supported as part of WinForms.Control property assignment for .Text, .HeaderText or .ToolTipText assignment
